@@ -4,3 +4,6 @@ out
 .DS_Store
 *.log
 next-env.d.ts
+
+/frame_*.webp
+tsconfig.tsbuildinfo
