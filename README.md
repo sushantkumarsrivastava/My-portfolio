@@ -50,5 +50,5 @@ Then open http://localhost:3000.
 ## Contact
 
 - GitHub: [@sushantkumarsrivastava](https://github.com/sushantkumarsrivastava)
-- Email: sushantofficial2022@gmail.com
+- Email: [sushantofficial2022@gmail.com](mailto:sushantofficial2022@gmail.com)
 - LinkedIn: https://www.linkedin.com/in/sushant-kumar-srivastava-1a28b337a/
