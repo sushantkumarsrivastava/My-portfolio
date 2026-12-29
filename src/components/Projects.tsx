@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -551,6 +552,24 @@ export default function Projects() {
                   </div>
                 ))}
               </div>
+
+              {selectedItem.id === "gcp-study-jam" && (
+                <a
+                  href="/cloud-conqueror.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Cloud Conqueror certificate PDF in a new tab"
+                  className="mt-6 block overflow-hidden rounded-xl border border-white/10 transition hover:border-[#e07a38]/50"
+                >
+                  <Image
+                    src="/cloud-conqueror.jpg"
+                    alt="Cloud Conqueror certificate awarded to Sushant Kumar Srivastava"
+                    width={1280}
+                    height={900}
+                    className="h-auto w-full"
+                  />
+                </a>
+              )}
 
               <p className="mt-6 text-sm leading-relaxed text-zinc-300 sm:text-base">
                 {selectedItem.description}
