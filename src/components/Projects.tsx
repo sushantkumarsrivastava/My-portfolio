@@ -125,6 +125,21 @@ const PORTFOLIO_ITEMS: PortfolioItem[] = [
 
 const CATEGORIES = ["All", "Projects", "Certifications"] as const;
 
+const CERTIFICATE_PREVIEWS: Partial<
+  Record<PortfolioItem["id"], { image: string; pdf: string; title: string }>
+> = {
+  "gcp-study-jam": {
+    image: "/cloud-conqueror.jpg",
+    pdf: "/cloud-conqueror.pdf",
+    title: "Cloud Conqueror",
+  },
+  "cpp-scaler": {
+    image: "/scaler-cpp-certificate.jpg",
+    pdf: "/scaler-cpp-certificate.pdf",
+    title: "Scaler C++",
+  },
+};
+
 const EDUCATION = [
   {
     degree: "B.Tech, Computer Science & Engineering",
@@ -325,6 +340,9 @@ export default function Projects() {
     activeCategory === "All"
       ? PORTFOLIO_ITEMS
       : PORTFOLIO_ITEMS.filter((s) => s.category === activeCategory);
+  const certificatePreview = selectedItem
+    ? CERTIFICATE_PREVIEWS[selectedItem.id]
+    : undefined;
 
   return (
     <section
@@ -553,17 +571,17 @@ export default function Projects() {
                 ))}
               </div>
 
-              {selectedItem.id === "gcp-study-jam" && (
+              {certificatePreview && (
                 <a
-                  href="/cloud-conqueror.pdf"
+                  href={certificatePreview.pdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open Cloud Conqueror certificate PDF in a new tab"
+                  aria-label={`Open ${certificatePreview.title} certificate PDF in a new tab`}
                   className="mt-6 block overflow-hidden rounded-xl border border-white/10 transition hover:border-[#e07a38]/50"
                 >
                   <Image
-                    src="/cloud-conqueror.jpg"
-                    alt="Cloud Conqueror certificate awarded to Sushant Kumar Srivastava"
+                    src={certificatePreview.image}
+                    alt={`${certificatePreview.title} certificate awarded to Sushant Kumar Srivastava`}
                     width={1280}
                     height={900}
                     className="h-auto w-full"
