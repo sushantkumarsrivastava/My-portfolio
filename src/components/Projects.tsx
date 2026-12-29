@@ -328,7 +328,7 @@ export default function Projects() {
   return (
     <section
       id="work"
-      className="relative bg-[#121212] px-6 pt-24 pb-0 sm:px-10 sm:pt-32 sm:pb-0 md:px-16 lg:px-24"
+      className="relative bg-[#121212] px-6 pt-24 pb-8 sm:px-10 sm:pt-32 sm:pb-8 md:px-16 lg:px-24"
     >
       {/* Ambient top divider glow */}
       <div

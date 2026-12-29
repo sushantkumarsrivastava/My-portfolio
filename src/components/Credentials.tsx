@@ -22,7 +22,7 @@ export default function Credentials() {
   return (
     <section
       aria-label="Credentials and resume"
-      className="bg-[#121212] px-6 pb-0 sm:px-10 md:px-16 lg:px-24"
+      className="bg-[#121212] px-6 pb-8 sm:px-10 md:px-16 lg:px-24"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:gap-8">
         {cards.map((card) => (
