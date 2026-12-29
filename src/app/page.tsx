@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import ScrollyCanvas from "@/components/ScrollyCanvas";
 import Overlay from "@/components/Overlay";
 import Projects from "@/components/Projects";
+import Credentials from "@/components/Credentials";
 import Footer from "@/components/Footer";
 
 export default function HomePage() {
@@ -24,6 +25,8 @@ export default function HomePage() {
 
       {/* Selected Case Studies & Capabilities */}
       <Projects />
+
+      <Credentials />
 
       <Footer />
     </main>

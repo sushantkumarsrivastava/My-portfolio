@@ -31,7 +31,12 @@ export default function Navbar() {
           <a href="#work" className="transition-colors hover:text-white">
             Projects
           </a>
-          <a href="#background" className="transition-colors hover:text-white">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-white"
+          >
             Resume
           </a>
           <a href="#contact" className="transition-colors hover:text-white">
