@@ -26,7 +26,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-7 font-mono text-xs uppercase tracking-[0.18em] text-zinc-400 sm:flex">
           <a href="#sequence" className="transition-colors hover:text-white">
-            About-Me
+            About
           </a>
           <a href="#work" className="transition-colors hover:text-white">
             Projects
