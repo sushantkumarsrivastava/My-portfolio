@@ -12,8 +12,8 @@ const cards = [
   {
     label: "02 / Resume",
     title: "My Resume",
-    href: "/resume.pdf",
-    external: false,
+    href: "/Sushant_Kumar_Srivastava_Resume.docx",
+    external: true,
     action: "View resume",
   },
 ];

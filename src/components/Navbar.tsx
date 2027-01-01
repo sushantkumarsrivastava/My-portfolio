@@ -32,7 +32,7 @@ export default function Navbar() {
             Projects
           </a>
           <a
-            href="/resume.pdf"
+            href="/Sushant_Kumar_Srivastava_Resume.docx"
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors hover:text-white"
