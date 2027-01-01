@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Award,
+  Github,
   GraduationCap,
   Sparkles,
   Users,
@@ -26,6 +27,7 @@ export interface PortfolioItem {
   stack: string[];
   metrics: { label: string; value: string }[];
   accentColor: string;
+  projectUrl?: string;
 }
 
 const PORTFOLIO_ITEMS: PortfolioItem[] = [
@@ -51,6 +53,7 @@ const PORTFOLIO_ITEMS: PortfolioItem[] = [
       { label: "Forecast", value: "12 / 24 Mo" },
     ],
     accentColor: "rgba(56, 189, 248, 0.22)",
+    projectUrl: "https://github.com/sushantkumarsrivastava/The-Trust-Gap",
   },
   {
     id: "hanu-ai",
@@ -620,6 +623,21 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
+
+              {selectedItem.projectUrl && (
+                <div className="mt-6 flex justify-end">
+                  <a
+                    href={selectedItem.projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-[#e07a38]/60 hover:bg-[#e07a38]/10"
+                  >
+                    <Github className="h-4 w-4" />
+                    View on GitHub
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}
