@@ -342,17 +342,21 @@ export default function Projects() {
   const [activeCategory, setActiveCategory] =
     useState<(typeof CATEGORIES)[number]>("All");
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
+  const [experienceOpen, setExperienceOpen] = useState(false);
+  const [experienceMousePos, setExperienceMousePos] = useState({ x: 0, y: 0 });
+  const [experienceHovered, setExperienceHovered] = useState(false);
 
   useEffect(() => {
-    if (!selectedItem) return;
+    if (!selectedItem && !experienceOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setSelectedItem(null);
+        setExperienceOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedItem]);
+  }, [selectedItem, experienceOpen]);
 
   const filteredItems =
     activeCategory === "All"
@@ -460,9 +464,7 @@ export default function Projects() {
               </div>
 
               <div className="relative hidden md:block" aria-hidden="true">
-                <span className="absolute left-1/2 top-0 h-0 w-0 -translate-x-1/2 border-x-[5px] border-b-[6px] border-x-transparent border-b-[#e07a38]" />
-                <span className="absolute bottom-0 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[5px] border-t-[6px] border-x-transparent border-t-[#e07a38]" />
-                <span className="absolute bottom-1.5 left-1/2 top-1.5 w-px -translate-x-1/2 bg-[#e07a38]" />
+                <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#e07a38]" />
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
@@ -495,33 +497,55 @@ export default function Projects() {
                 <span>Experience</span>
               </div>
 
-              <div className="mt-5">
-                <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                  <h3 className="text-lg font-medium text-white">
-                    AI Web Development Intern
-                  </h3>
-                  <span className="shrink-0 font-mono text-xs text-zinc-400">
-                    Dec. 2026 - Jan. 2027
-                  </span>
+              <motion.article
+                role="button"
+                tabIndex={0}
+                onClick={() => setExperienceOpen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setExperienceOpen(true);
+                  }
+                }}
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  setExperienceMousePos({
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top,
+                  });
+                }}
+                onMouseEnter={() => setExperienceHovered(true)}
+                onMouseLeave={() => setExperienceHovered(false)}
+                className="group relative mt-5 cursor-pointer overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 transition-colors duration-500 hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-[#e07a38]/60 sm:p-5"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-px rounded-xl transition-opacity duration-500"
+                  style={{
+                    opacity: experienceHovered ? 1 : 0,
+                    background: `radial-gradient(420px circle at ${experienceMousePos.x}px ${experienceMousePos.y}px, rgba(224, 122, 56, 0.22), transparent 45%)`,
+                  }}
+                />
+
+                <div className="relative z-10">
+                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
+                    <h3 className="text-lg font-medium text-white">
+                      AI Web Development Intern
+                    </h3>
+                    <div className="flex items-center gap-2">
+                      <span className="shrink-0 font-mono text-xs text-zinc-400">
+                        Dec. 2026 - Jan. 2027
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/30 text-zinc-200 transition-all duration-300 group-hover:border-[#e07a38]/60 group-hover:bg-[#e07a38] group-hover:text-black">
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                  <p className="mt-1 text-sm italic text-zinc-400">
+                    InAmigos Foundation (IAF), 2-week virtual internship
+                  </p>
                 </div>
-                <p className="mt-1 text-sm italic text-zinc-400">
-                  InAmigos Foundation (IAF), 2-week virtual internship
-                </p>
-                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-300">
-                  <li className="flex gap-2">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e07a38]" />
-                    Building responsive web pages using HTML, CSS and JavaScript
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e07a38]" />
-                    Using AI tools to support coding and debugging
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e07a38]" />
-                    Testing layouts across mobile and desktop, and managing code with Git and GitHub
-                  </li>
-                </ul>
-              </div>
+              </motion.article>
             </div>
 
             {/* Technical Skills Card */}
@@ -590,6 +614,69 @@ export default function Projects() {
           </div>
         </div>
       </div>
+
+      {/* Internship Detail Modal */}
+      <AnimatePresence>
+        {experienceOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setExperienceOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="experience-modal-title"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#161618]/95 p-6 shadow-2xl backdrop-blur-2xl sm:p-8"
+            >
+              <button
+                type="button"
+                onClick={() => setExperienceOpen(false)}
+                aria-label="Close internship details"
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-white/25 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#e07a38]">
+                Experience / Dec. 2026 - Jan. 2027
+              </div>
+              <h3
+                id="experience-modal-title"
+                className="mt-3 pr-12 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+              >
+                AI Web Development Intern
+              </h3>
+              <p className="mt-1 text-sm italic text-zinc-400">
+                InAmigos Foundation (IAF), 2-week virtual internship
+              </p>
+
+              <ul className="mt-6 space-y-3 text-sm leading-relaxed text-zinc-300">
+                {[
+                  "Building responsive web pages using HTML, CSS and JavaScript",
+                  "Using AI tools to support coding and debugging",
+                  "Testing layouts across mobile and desktop, and managing code with Git and GitHub",
+                ].map((responsibility) => (
+                  <li
+                    key={responsibility}
+                    className="flex gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4"
+                  >
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e07a38]" />
+                    {responsibility}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Case Study / Credential Detail Modal */}
       <AnimatePresence>
