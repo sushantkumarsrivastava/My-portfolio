@@ -439,11 +439,11 @@ export default function Projects() {
             </div>
 
             <div className="mt-4 grid grid-cols-1 items-stretch gap-5 md:grid-cols-[1fr_1px_1fr] md:gap-7">
-              <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
                 {SECONDARY_EDUCATION.map((edu) => (
                   <div
                     key={edu.degree}
-                    className="flex flex-col justify-between border-b border-white/[0.06] pb-3 last:border-none last:pb-0 sm:last:border-b xl:border-b xl:last:border-b"
+                    className="flex flex-col justify-between border-b border-white/[0.06] pb-3 last:border-none last:pb-0 sm:last:border-b md:border-b md:last:border-b"
                   >
                     <h3 className="text-sm font-medium leading-snug text-white">
                       {edu.degree}
@@ -460,16 +460,16 @@ export default function Projects() {
               </div>
 
               <div className="relative hidden md:block" aria-hidden="true">
-                <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rotate-45 border-l border-t border-[#e07a38]" />
-                <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-b border-r border-[#e07a38]" />
+                <span className="absolute left-1/2 top-0 h-0 w-0 -translate-x-1/2 border-x-[5px] border-b-[6px] border-x-transparent border-b-[#e07a38]" />
+                <span className="absolute bottom-0 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[5px] border-t-[6px] border-x-transparent border-t-[#e07a38]" />
                 <span className="absolute bottom-1.5 left-1/2 top-1.5 w-px -translate-x-1/2 bg-[#e07a38]" />
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
                 {HIGHER_EDUCATION.map((edu) => (
                   <div
                     key={edu.degree}
-                    className="flex flex-col justify-between border-b border-white/[0.06] pb-3 last:border-none last:pb-0 sm:last:border-b xl:border-b xl:last:border-b"
+                    className="flex flex-col justify-between border-b border-white/[0.06] pb-3 last:border-none last:pb-0 sm:last:border-b md:border-b md:last:border-b"
                   >
                     <h3 className="text-sm font-medium leading-snug text-white">
                       {edu.degree}
