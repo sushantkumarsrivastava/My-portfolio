@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Award,
+  Briefcase,
   Github,
   GraduationCap,
   Sparkles,
@@ -169,6 +170,9 @@ const EDUCATION = [
     detail: "82.84%",
   },
 ];
+
+const HIGHER_EDUCATION = EDUCATION.slice(0, 2);
+const SECONDARY_EDUCATION = EDUCATION.slice(2);
 
 const SKILL_CATEGORIES = [
   {
@@ -424,41 +428,99 @@ export default function Projects() {
 
         {/* Resume Background: Education, Skills & Extracurriculars */}
         <div id="background" className="mt-24 space-y-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Education Card */}
-            <div
-              id="education-card"
-              className="scroll-mt-28 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-xl sm:p-8 lg:col-span-7"
-            >
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#e07a38]">
-                <GraduationCap className="h-4 w-4" />
-                <span>Education</span>
-              </div>
+          {/* Education Card */}
+          <div
+            id="education-card"
+            className="scroll-mt-28 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-5 backdrop-blur-xl sm:px-7 sm:py-6"
+          >
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#e07a38]">
+              <GraduationCap className="h-4 w-4" />
+              <span>Education</span>
+            </div>
 
-              <div className="mt-6 space-y-5">
-                {EDUCATION.map((edu) => (
+            <div className="mt-4 grid grid-cols-1 items-stretch gap-5 md:grid-cols-[1fr_1px_1fr] md:gap-7">
+              <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+                {SECONDARY_EDUCATION.map((edu) => (
                   <div
                     key={edu.degree}
-                    className="flex flex-col justify-between gap-1 border-b border-white/[0.06] pb-4 last:border-none last:pb-0 sm:flex-row sm:items-baseline"
+                    className="flex flex-col justify-between border-b border-white/[0.06] pb-3 last:border-none last:pb-0 sm:last:border-b xl:border-b xl:last:border-b"
                   >
-                    <div>
-                      <h3 className="text-base font-medium text-white">
-                        {edu.degree}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-zinc-400">
-                        {edu.institution}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-0.5">
-                      <span className="font-mono text-xs text-zinc-400">
-                        {edu.period}
-                      </span>
-                      <span className="font-mono text-xs text-[#e07a38]">
-                        {edu.detail}
-                      </span>
+                    <h3 className="text-sm font-medium leading-snug text-white">
+                      {edu.degree}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                      {edu.institution}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-3 font-mono text-xs">
+                      <span className="text-zinc-400">{edu.period}</span>
+                      <span className="text-[#e07a38]">{edu.detail}</span>
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="relative hidden md:block" aria-hidden="true">
+                <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rotate-45 border-l border-t border-[#e07a38]" />
+                <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-b border-r border-[#e07a38]" />
+                <span className="absolute bottom-1.5 left-1/2 top-1.5 w-px -translate-x-1/2 bg-[#e07a38]" />
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+                {HIGHER_EDUCATION.map((edu) => (
+                  <div
+                    key={edu.degree}
+                    className="flex flex-col justify-between border-b border-white/[0.06] pb-3 last:border-none last:pb-0 sm:last:border-b xl:border-b xl:last:border-b"
+                  >
+                    <h3 className="text-sm font-medium leading-snug text-white">
+                      {edu.degree}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                      {edu.institution}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-3 font-mono text-xs">
+                      <span className="text-zinc-400">{edu.period}</span>
+                      <span className="text-[#e07a38]">{edu.detail}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Experience Card */}
+            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-xl sm:p-8 lg:col-span-7">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#e07a38]">
+                <Briefcase className="h-4 w-4" />
+                <span>Experience</span>
+              </div>
+
+              <div className="mt-5">
+                <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
+                  <h3 className="text-lg font-medium text-white">
+                    AI Web Development Intern
+                  </h3>
+                  <span className="shrink-0 font-mono text-xs text-zinc-400">
+                    Dec. 2026 - Jan. 2027
+                  </span>
+                </div>
+                <p className="mt-1 text-sm italic text-zinc-400">
+                  InAmigos Foundation (IAF), 2-week virtual internship
+                </p>
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-300">
+                  <li className="flex gap-2">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e07a38]" />
+                    Building responsive web pages using HTML, CSS and JavaScript
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e07a38]" />
+                    Using AI tools to support coding and debugging
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e07a38]" />
+                    Testing layouts across mobile and desktop, and managing code with Git and GitHub
+                  </li>
+                </ul>
               </div>
             </div>
 
