@@ -170,24 +170,39 @@ const EDUCATION = [
   },
 ];
 
-const SKILLS = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "Python",
-  "C Programming",
-  "C++ Programming",
-  "MySQL",
-  "APIs",
-  "Web Development",
-  "Artificial Intelligence",
-  "AIML",
-  "Cloud Computing",
-  "Google Cloud (GCP)",
-  "MS-Excel",
-  "MS-PowerPoint",
-  "Written English",
-  "Spoken Communication",
+const SKILL_CATEGORIES = [
+  {
+    label: "Languages",
+    skills: ["Python", "C", "C++", "JavaScript", "HTML", "CSS"],
+  },
+  {
+    label: "Frameworks",
+    skills: ["FastAPI", "SQLAlchemy"],
+  },
+  {
+    label: "Databases",
+    skills: ["SQLite", "MySQL"],
+  },
+  {
+    label: "Web",
+    skills: ["Web Development", "Responsive Design", "APIs"],
+  },
+  {
+    label: "Tools",
+    skills: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Visual Studio",
+      "GitHub Copilot",
+      "MS Excel",
+      "MS PowerPoint",
+    ],
+  },
+  {
+    label: "Cloud & AI/ML",
+    skills: ["Google Cloud Platform", "Artificial Intelligence", "AI/ML"],
+  },
 ];
 
 function renderItemMedia(
@@ -452,17 +467,26 @@ export default function Projects() {
                 <span>Technical Skills</span>
               </div>
               <p className="mt-2 text-sm text-zinc-400">
-                Core languages, web stack, cloud platforms, and communication
-                skills.
+                Languages, frameworks, databases, web technologies, tools, and
+                cloud &amp; AI skills.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {SKILLS.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
-                  >
-                    {skill}
-                  </span>
+              <div className="mt-6 space-y-5">
+                {SKILL_CATEGORIES.map((category) => (
+                  <div key={category.label}>
+                    <h3 className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300/80">
+                      {category.label}
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {category.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
