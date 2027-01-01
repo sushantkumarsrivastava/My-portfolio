@@ -29,12 +29,16 @@ export default function Credentials() {
         {cards.map((card) => (
           <article
             key={card.title}
+            id={card.featured ? "resume-card" : undefined}
             className={
               card.featured
-                ? "flex min-h-[10.8rem] flex-col items-center rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 text-center backdrop-blur-xl sm:min-h-[12rem] sm:p-8"
+                ? "relative flex min-h-[13.5rem] scroll-mt-28 flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#e07a38]/20 bg-gradient-to-br from-[#e07a38]/10 via-white/[0.03] to-white/[0.01] p-5 text-center shadow-[0_16px_50px_rgba(224,122,56,0.08)] backdrop-blur-xl sm:min-h-[15rem] sm:p-7"
                 : "flex flex-col gap-6 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:p-8"
             }
           >
+            {card.featured && (
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e07a38]/70 to-transparent" />
+            )}
             <div className={card.featured ? "relative w-full" : ""}>
               {"label" in card && (
                 <div
@@ -50,7 +54,7 @@ export default function Credentials() {
               <h2
                 className={
                   card.featured
-                    ? "text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+                    ? "mt-7 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
                     : "mt-3 text-xl font-medium text-white sm:text-2xl"
                 }
               >
@@ -58,23 +62,23 @@ export default function Credentials() {
               </h2>
             </div>
             {card.featured ? (
-              <div className="mt-auto flex flex-col items-center gap-3">
-                <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 flex w-full flex-col items-center gap-3 sm:mt-4">
+                <div className="flex w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                   <a
-                    href="/Sushant_Kumar_Srivastava_Resume.pdf"
+                    href="/Sushant_Kumar_Srivastava_Resume-download.pdf"
                     download="Sushant_Kumar_Srivastava_Resume.pdf"
-                    className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-[#e07a38]/60 hover:bg-[#e07a38]/10"
+                    className="inline-flex min-h-10 w-fit items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white transition-all hover:border-[#e07a38]/60 hover:bg-[#e07a38]/10 sm:px-4 sm:text-xs"
                   >
                     <Download className="h-4 w-4" />
-                    PDF
+                    Download PDF
                   </a>
                   <a
                     href="/Sushant_Kumar_Srivastava_Resume.docx"
                     download="Sushant_Kumar_Srivastava_Resume.docx"
-                    className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white transition-colors hover:border-[#e07a38]/60 hover:bg-[#e07a38]/10"
+                    className="inline-flex min-h-10 w-fit items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white transition-all hover:border-[#e07a38]/60 hover:bg-[#e07a38]/10 sm:px-4 sm:text-xs"
                   >
                     <Download className="h-4 w-4" />
-                    Word File
+                    Download Word File
                   </a>
                 </div>
                 <a
