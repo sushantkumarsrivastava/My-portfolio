@@ -91,13 +91,13 @@ export default function Footer() {
               04 / Career Objective &amp; Contact
             </span>
             <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-              Open to software &amp; ML engineering internships.
+              Open to software &amp; ML engineering internships
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              I&apos;m currently looking for an internship where I can put in
-              what I&apos;ve learned, with the goal of becoming an ML engineer in
-              the near future. I don&apos;t know everything yet, but I&apos;m
-              willing to learn and I take my work seriously.
+              B.Tech Computer Science student and aspiring ML engineer, seeking
+              an internship to apply my skills in web development, programming
+              and cloud computing. Eager to build useful products, keep learning
+              and contribute to a team with dedication.
             </p>
           </div>
 
