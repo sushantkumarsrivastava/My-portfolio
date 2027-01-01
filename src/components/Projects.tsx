@@ -191,6 +191,7 @@ const SKILL_CATEGORIES = [
     label: "Tools",
     skills: [
       "Git",
+      "VS Code",
       "Visual Studio",
       "GitHub Copilot",
       "MS Excel",
@@ -199,7 +200,7 @@ const SKILL_CATEGORIES = [
   },
   {
     label: "Cloud & AI/ML",
-    skills: ["Google Cloud Platform", "Artificial Intelligence"],
+    skills: ["Google Cloud Platform", "AI/ML"],
   },
 ];
 
@@ -425,7 +426,10 @@ export default function Projects() {
         <div id="background" className="mt-24 space-y-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Education Card */}
-            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-xl sm:p-8 lg:col-span-7">
+            <div
+              id="education-card"
+              className="scroll-mt-28 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-xl sm:p-8 lg:col-span-7"
+            >
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#e07a38]">
                 <GraduationCap className="h-4 w-4" />
                 <span>Education</span>
