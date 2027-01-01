@@ -191,8 +191,6 @@ const SKILL_CATEGORIES = [
     label: "Tools",
     skills: [
       "Git",
-      "GitHub",
-      "VS Code",
       "Visual Studio",
       "GitHub Copilot",
       "MS Excel",
@@ -201,7 +199,7 @@ const SKILL_CATEGORIES = [
   },
   {
     label: "Cloud & AI/ML",
-    skills: ["Google Cloud Platform", "Artificial Intelligence", "AI/ML"],
+    skills: ["Google Cloud Platform", "Artificial Intelligence"],
   },
 ];
 
