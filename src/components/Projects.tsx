@@ -272,9 +272,6 @@ function PortfolioCard({
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212]/80 via-transparent to-transparent" />
 
           <div className="absolute left-3.5 top-3.5 flex items-center gap-2">
-            <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-200 backdrop-blur-md">
-              {item.index}
-            </span>
             <span className="rounded-full border border-white/10 bg-black/45 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-300 backdrop-blur-md">
               {item.category}
             </span>
@@ -499,7 +496,7 @@ export default function Projects() {
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                 Participated in multiple workshops organized by the Government
                 of India, including the Bharat Bodhan AI Summit, earning badges
-                and goodies for active performance.
+                and recognition for active participation.
               </p>
             </div>
           </div>
@@ -553,6 +550,21 @@ export default function Projects() {
               <p className="mt-1 text-sm text-zinc-400">
                 {selectedItem.subtitle}
               </p>
+
+              {selectedItem.projectUrl && (
+                <div className="mt-4 flex justify-end">
+                  <a
+                    href={selectedItem.projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#e07a38]/60 hover:bg-[#e07a38]/10"
+                  >
+                    <Github className="h-4 w-4" />
+                    View on GitHub
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              )}
 
               <div className="mt-5 overflow-hidden rounded-xl border border-white/10">
                 {renderItemMedia(selectedItem, "aspect-[16/9]", true)}
@@ -624,20 +636,6 @@ export default function Projects() {
                 ))}
               </div>
 
-              {selectedItem.projectUrl && (
-                <div className="mt-6 flex justify-end">
-                  <a
-                    href={selectedItem.projectUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-[#e07a38]/60 hover:bg-[#e07a38]/10"
-                  >
-                    <Github className="h-4 w-4" />
-                    View on GitHub
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </div>
-              )}
             </motion.div>
           </motion.div>
         )}
